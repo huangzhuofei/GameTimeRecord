@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏时间记录</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">游戏时间记录</h1>
+        
+        <!-- 角色选择区域 -->
+        <div class="role-selection" id="roleSelection">
+            <h2 class="role-title">请选择您的角色</h2>
+            <div class="role-buttons">
+                <button class="role-btn" onclick="selectRole('爷爷')">爷爷</button>
+                <button class="role-btn" onclick="selectRole('奶奶')">奶奶</button>
+                <button class="role-btn" onclick="selectRole('姥姥')">姥姥</button>
+                <button class="role-btn" onclick="selectRole('爸爸')">爸爸</button>
+                <button class="role-btn" onclick="selectRole('妈妈')">妈妈</button>
+            </div>
+        </div>
+
+        <!-- 主要内容区域 -->
+        <div class="main-content" id="mainContent" style="display: none;">
+            <!-- 当前角色显示 -->
+            <div class="current-role">
+                <span class="role-label">当前角色：</span>
+                <span class="role-name" id="currentRoleName">未选择</span>
+                <button class="change-role-btn" onclick="showRoleSelection()">切换角色</button>
+            </div>
+            
+            <div class="players-container">
+                <!-- 小溪的时间记录 -->
+                <div class="player-card">
+                    <h2 class="player-name">小溪</h2>
+                    <div class="time-display">
+                        <span class="time-value" id="xiaoxi-time">205</span>
+                        <span class="time-unit">分钟</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-add" onclick="showTimeDialog('xiaoxi', 'add')">加时间</button>
+                        <button class="btn btn-subtract" onclick="showTimeDialog('xiaoxi', 'subtract')">扣时间</button>
+                    </div>
+                </div>
+
+                <!-- 泊琰的时间记录 -->
+                <div class="player-card">
+                    <h2 class="player-name">泊琰</h2>
+                    <div class="time-display">
+                        <span class="time-value" id="boyan-time">40</span>
+                        <span class="time-unit">分钟</span>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-add" onclick="showTimeDialog('boyan', 'add')">加时间</button>
+                        <button class="btn btn-subtract" onclick="showTimeDialog('boyan', 'subtract')">扣时间</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 时间记录历史 -->
+            <div class="history-section">
+                <h3>时间记录历史</h3>
+                <div class="history-list" id="history-list">
+                    <!-- 历史记录将在这里动态显示 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 时间调整对话框 -->
+    <div class="modal" id="timeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">调整时间</h3>
+                <span class="close" onclick="closeTimeDialog()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="timeAmount">时间（分钟）：</label>
+                    <div class="time-options" id="timeOptions">
+                        <!-- 时间选项将根据操作类型动态生成 -->
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="timeReason">原因：</label>
+                    <select id="timeReason" class="form-input">
+                        <option value="">请选择原因</option>
+                        <!-- 原因选项将根据操作类型动态生成 -->
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" onclick="closeTimeDialog()">取消</button>
+                <button class="btn btn-confirm" onclick="confirmTimeAdjustment()">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
